@@ -99,18 +99,11 @@ svg{display:block}
 var START="me"; // "me" = langsung ke profil, "home" = langsung ke beranda
 
 var U={
-  user:"username_kamu", name:"Nama Tampilan", verified:false,
-  bio:"Isi bio di sini\nBaris kedua bio",
-  followers:"12,4 rb", following:"312",
+  user:"0_3any4w", name:"A.", verified:false,
+  bio:"\nBaris kedua bio",
+  followers:"51", following:"36",
   img:"" // foto profil
 };
-
-var HIGH=[ // sorotan di bawah bio (juga jadi story di beranda)
-  {t:"Favorit",e:"⭐",img:""},
-  {t:"Jalan",e:"🌿",img:""},
-  {t:"Kota",e:"🌆",img:""},
-  {t:"Makan",e:"🍜",img:""}
-];
 
 var POSTS=[ // urutan: yang paling baru di atas
   {img:"",e:"🌆",c:"linear-gradient(135deg,#667eea,#764ba2)",cap:"Sore di kota ini.",likes:"1.208",time:"2 hari lalu",
@@ -205,15 +198,6 @@ function postHTML(i,full){
    +'<div class="pad"><p><b>'+esc(p.likes)+' suka</b></p><p><b>'+esc(U.user)+'</b> '+esc(p.cap)+'</p>'
    +(full?p.cm.map(cmHTML).join(""):(p.cm.length?'<button class="more" data-i="'+i+'">Lihat semua '+p.cm.length+' komentar</button>':''))
    +'<p class="time">'+esc(p.time)+'</p></div></article>';
-}
-
-function home(){
-  var h=bar('<span class="logo">Instagram</span><span class="sp"></span>'+ic("heart")+dmIcon());
-  h+='<div class="stories"><div class="st"><div class="ring">'+av(U,"md").replace('class="av md"','class="av md in"')+'</div><span class="lb">Cerita Anda</span></div>';
-  HIGH.forEach(function(x){h+='<div class="st"><div class="ring"><div class="av md in" style="'+(x.img?bgi(x.img):'background:var(--chip)')+'">'+(x.img?'':x.e)+'</div></div><span class="lb">'+esc(x.t)+'</span></div>'});
-  h+='</div>';
-  POSTS.forEach(function(_,i){h+=postHTML(i,false)});
-  return h;
 }
 function me(){
   var h=bar('<span class="un">'+esc(U.user)+(U.verified?VER:'')+ic("chev")+'</span><span class="sp"></span>'+ic("plus")+ic("menu"));
